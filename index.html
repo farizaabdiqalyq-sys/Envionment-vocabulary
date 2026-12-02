@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic-Specific Vocabulary: The Environment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        eco: {
+                            50: '#f3f7f4',
+                            100: '#e2ece4',
+                            200: '#c5dac9',
+                            300: '#9cbfa4',
+                            400: '#6f9f7b',
+                            500: '#4d825b',
+                            600: '#3a6646',
+                            700: '#2f5239',
+                            800: '#27422f',
+                            900: '#213728',
+                        },
+                        cream: '#faf9f5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #faf9f5;
+            color: #1f2937;
+        }
+        /* Custom scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5dac9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9cbfa4;
+        }
+        .tab-active {
+            border-bottom: 3px solid #3a6646;
+            color: #2f5239;
+            font-weight: 600;
+        }
+        .inline-gap {
+            transition: all 0.2s ease;
+        }
+        .inline-gap:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(77, 130, 91, 0.25);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-eco-200 selection:text-eco-900">
+
+    <!-- Sticky Header & Score Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-eco-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <!-- Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-eco-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-eco-600">Topic-Specific Vocabulary</span>
+                        <h1 class="text-lg sm:text-xl font-bold text-gray-900 leading-tight">The Environment</h1>
+                    </div>
+                </div>
+
+                <!-- Score & Action Controls -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <!-- Total Score Pill -->
+                    <div class="flex items-center gap-2 bg-eco-50 border border-eco-200 px-3 py-1.5 rounded-xl">
+                        <span class="text-xs font-medium text-eco-700">Total Score:</span>
+                        <span id="total-score" class="text-sm font-bold text-eco-900">0 / 47</span>
+                    </div>
+
+                    <button onclick="checkAllAnswers()" class="px-3.5 py-1.5 bg-eco-600 hover:bg-eco-700 active:bg-eco-800 text-white text-sm font-medium rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Check All
+                    </button>
+
+                    <button onclick="showAllAnswers()" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-medium rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        Show Answers
+                    </button>
+
+                    <button onclick="resetWorksheet()" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex gap-6 mt-3 pt-1 border-t border-gray-100 overflow-x-auto text-sm">
+                <button onclick="switchTab('all')" id="tab-all" class="tab-active pb-2 whitespace-nowrap transition cursor-pointer">
+                    All Exercises
+                </button>
+                <button onclick="switchTab('ex1')" id="tab-ex1" class="text-gray-500 hover:text-gray-800 pb-2 whitespace-nowrap transition cursor-pointer flex items-center gap-1.5">
+                    <span>1. Sentence Matching</span>
+                    <span id="badge-ex1" class="text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600">0/12</span>
+                </button>
+                <button onclick="switchTab('ex2')" id="tab-ex2" class="text-gray-500 hover:text-gray-800 pb-2 whitespace-nowrap transition cursor-pointer flex items-center gap-1.5">
+                    <span>2. Vocabulary Replacement</span>
+                    <span id="badge-ex2" class="text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600">0/16</span>
+                </button>
+                <button onclick="switchTab('ex3')" id="tab-ex3" class="text-gray-500 hover:text-gray-800 pb-2 whitespace-nowrap transition cursor-pointer flex items-center gap-1.5">
+                    <span>3. Essay Gap-Fill</span>
+                    <span id="badge-ex3" class="text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600">0/19</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Toast / Notification Banner -->
+    <div id="notification-banner" class="hidden max-w-5xl mx-auto px-4 sm:px-6 mt-4">
+        <div id="notification-content" class="p-4 rounded-xl border flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+                <span id="notification-icon"></span>
+                <p id="notification-text" class="text-sm font-medium"></p>
+            </div>
+            <button onclick="hideNotification()" class="text-gray-400 hover:text-gray-600 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Worksheet Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+        <!-- ==================== EXERCISE 1 ==================== -->
+        <section id="section-ex1" class="bg-white rounded-2xl border border-eco-200 shadow-sm p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-gray-100">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-eco-100 text-eco-800 font-bold text-sm flex items-center justify-center">1</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-gray-900">Sentence Matching</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-1">
+                        Match the first part of each sentence on the left with its second part on the right. Use the words and phrases in <strong>bold</strong> to help you.
+                    </p>
+                </div>
+                <button onclick="checkEx1()" class="self-start sm:self-center px-3 py-1.5 bg-eco-50 hover:bg-eco-100 text-eco-800 border border-eco-200 text-xs font-semibold rounded-xl transition cursor-pointer">
+                    Check Exercise 1
+                </button>
+            </div>
+
+            <!-- Reference Box of Endings (A-L) for easy scanning -->
+            <div class="mb-6 bg-eco-50/70 rounded-xl p-4 border border-eco-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-eco-800 mb-3">Sentence Endings Reference (A – L)</h3>
+                <div id="ex1-options-reference" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-gray-700">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Matching Rows (1-12) -->
+            <div id="ex1-container" class="space-y-3">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== EXERCISE 2 ==================== -->
+        <section id="section-ex2" class="bg-white rounded-2xl border border-eco-200 shadow-sm p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-gray-100">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-eco-100 text-eco-800 font-bold text-sm flex items-center justify-center">2</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-gray-900">Vocabulary Replacement</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-1">
+                        Replace the phrases in <strong>bold</strong> with a word or phrase from the box so that the sentences sound more natural. <em>(Note: Three words/phrases are not needed.)</em>
+                    </p>
+                </div>
+                <button onclick="checkEx2()" class="self-start sm:self-center px-3 py-1.5 bg-eco-50 hover:bg-eco-100 text-eco-800 border border-eco-200 text-xs font-semibold rounded-xl transition cursor-pointer">
+                    Check Exercise 2
+                </button>
+            </div>
+
+            <!-- Word Bank -->
+            <div class="mb-6 bg-eco-50/80 rounded-xl p-4 border border-eco-200">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-eco-800">Word Bank</h3>
+                    <span class="text-xs text-eco-600">Select from the dropdowns below</span>
+                </div>
+                <div id="ex2-wordbank" class="flex flex-wrap gap-2">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Sentences (1-15) -->
+            <div id="ex2-container" class="space-y-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== EXERCISE 3 ==================== -->
+        <section id="section-ex3" class="bg-white rounded-2xl border border-eco-200 shadow-sm p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-6 border-b border-gray-100">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-eco-100 text-eco-800 font-bold text-sm flex items-center justify-center">3</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-gray-900">Essay Gap-Fill</h2>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-1">
+                        Complete the essay gaps using words or phrases from Exercises 1 and 2. You may need to change the form of some words.
+                    </p>
+                </div>
+                <button onclick="checkEx3()" class="self-start sm:self-center px-3 py-1.5 bg-eco-50 hover:bg-eco-100 text-eco-800 border border-eco-200 text-xs font-semibold rounded-xl transition cursor-pointer">
+                    Check Exercise 3
+                </button>
+            </div>
+
+            <!-- Essay Container -->
+            <div class="bg-cream rounded-2xl border border-eco-200/80 p-5 sm:p-8 shadow-inner">
+                <blockquote class="border-l-4 border-eco-600 pl-4 py-1 mb-6 italic font-semibold text-gray-800 text-base sm:text-lg">
+                    ‘Environmental degradation is a major world problem. What causes this problem, and what can we do to prevent it?’
+                </blockquote>
+
+                <div id="ex3-essay" class="space-y-5 text-gray-800 leading-loose text-base">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-eco-100 py-5 mt-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+            <p>Topic-Specific Vocabulary: <strong>The Environment</strong> (Pages 73–74)</p>
+            <p>Interactive Worksheet • Instant Feedback &amp; Progress Tracking</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DATA DEFINITIONS
+        // ==========================================
+
+        const ex1Left = [
+            { id: 1, text: "Some modern agricultural methods have been heavily criticised,...", answer: "F" },
+            { id: 2, text: "If you wear a fur coat in public,...", answer: "L" },
+            { id: 3, text: "It is illegal to kill pandas, tigers...", answer: "J" },
+            { id: 4, text: "If we don't do more to protect pandas,...", answer: "E" },
+            { id: 5, text: "A lot of British people are interested in unusual animals,...", answer: "B" },
+            { id: 6, text: "National parks in Kenya are currently recruiting experts...", answer: "C" },
+            { id: 7, text: "In an attempt to preserve forests around the country...", answer: "D" },
+            { id: 8, text: "We would like to carry out more scientific study into rainforests...", answer: "K" },
+            { id: 9, text: "I don't like zoos because I think...", answer: "I" },
+            { id: 10, text: "I saw a fascinating documentary about the way animals live in Venezuela and thought...", answer: "G" },
+            { id: 11, text: "The Chinese government has spent a lot of money...", answer: "H" },
+            { id: 12, text: "Hunters have killed so many animals that...", answer: "A" }
+        ];
+
+        const ex1Right = [
+            { letter: "A", html: "...in many countries <strong class='text-eco-800'>poaching</strong> is considered more serious than drug smuggling.", plain: "(A) ...in many countries poaching is considered more serious than drug smuggling." },
+            { letter: "B", html: "...and <strong class='text-eco-800'>rare breeds</strong> parks are very popular with many.", plain: "(B) ...and rare breeds parks are very popular with many." },
+            { letter: "C", html: "...in <strong class='text-eco-800'>wildlife management</strong>.", plain: "(C) ...in wildlife management." },
+            { letter: "D", html: "...the government's <strong class='text-eco-800'>conservation programme</strong> has been very successful.", plain: "(D) ...the government's conservation programme has been very successful." },
+            { letter: "E", html: "...they'll soon be <strong class='text-eco-800'>extinct</strong>.", plain: "(E) ...they'll soon be extinct." },
+            { letter: "F", html: "...with <strong class='text-eco-800'>battery farming</strong> in particular receiving a lot of condemnation.", plain: "(F) ...with battery farming in particular receiving a lot of condemnation." },
+            { letter: "G", html: "...it was fascinating to observe their <strong class='text-eco-800'>natural behaviour</strong>.", plain: "(G) ...it was fascinating to observe their natural behaviour." },
+            { letter: "H", html: "...on a successful <strong class='text-eco-800'>panda breeding programme</strong>.", plain: "(H) ...on a successful panda breeding programme." },
+            { letter: "I", html: "...<strong class='text-eco-800'>keeping animals in captivity</strong> is cruel.", plain: "(I) ...keeping animals in captivity is cruel." },
+            { letter: "J", html: "...or any other <strong class='text-eco-800'>endangered species</strong>.", plain: "(J) ...or any other endangered species." },
+            { letter: "K", html: "...but it is often difficult to get people to <strong class='text-eco-800'>fund the research</strong>.", plain: "(K) ...but it is often difficult to get people to fund the research." },
+            { letter: "L", html: "...you risk coming under attack from <strong class='text-eco-800'>animal rights activists</strong>.", plain: "(L) ...you risk coming under attack from animal rights activists." }
+        ];
+
+        const ex2WordBank = [
+            "acid rain", "biodegradable packaging", "contaminated", "deforestation",
+            "ecosystem", "emissions", "environmentalists", "erosion",
+            "fossil fuels", "genetically modified", "global warming", "green belt",
+            "greenhouse", "organic", "pesticides", "pollution",
+            "rain forest", "recycle things", "renewable"
+        ];
+
+        // 15 sentences (16 total dropdowns because #12 has two parts)
+        const ex2Questions = [
+            {
+                num: 1,
+                parts: [
+                    "In Britain, building is restricted or completely banned in the ",
+                    { bold: "area of farming land or woods and parks which surrounds a town", answer: "green belt", id: "ex2-1" },
+                    "."
+                ]
+            },
+            {
+                num: 2,
+                parts: [
+                    "Many companies are developing ",
+                    { bold: "boxes, cartons and cans which can easily be decomposed by organisms such as bacteria, or by sunlight, sea, water, etc.", answer: "biodegradable packaging", id: "ex2-2" }
+                ]
+            },
+            {
+                num: 3,
+                parts: [
+                    "The burning of some fuels creates carbon dioxide, carbon monoxide, sulphur dioxide, methane and other ",
+                    { bold: "gases which rise into the atmosphere", answer: "greenhouse", suffix: " (gases)", id: "ex2-3" },
+                    "."
+                ]
+            },
+            {
+                num: 4,
+                parts: [
+                    "Farmers have cleared hectares of ",
+                    { bold: "thick wooded land in tropical regions where the precipitation is very high", answer: "rain forest", id: "ex2-4" },
+                    "."
+                ]
+            },
+            {
+                num: 5,
+                parts: [
+                    "Planting trees provides some protection from the ",
+                    { bold: "gradual wearing away of soil", answer: "erosion", id: "ex2-5" },
+                    "."
+                ]
+            },
+            {
+                num: 6,
+                parts: [
+                    "We should all try to ",
+                    { bold: "process waste material so that it can be used again", answer: "recycle things", id: "ex2-6" },
+                    "."
+                ]
+            },
+            {
+                num: 7,
+                parts: [
+                    "These potatoes are ",
+                    { bold: "cultivated naturally, without using any chemical fertilisers or pesticides", answer: "organic", id: "ex2-7" },
+                    "."
+                ]
+            },
+            {
+                num: 8,
+                parts: [
+                    "This bread is made from wheat which has been ",
+                    { bold: "altered at a molecular level so as to change certain characteristics which can be inherited", answer: "genetically modified", id: "ex2-8" },
+                    "."
+                ]
+            },
+            {
+                num: 9,
+                parts: [
+                    "The ",
+                    { bold: "process of removing the trees from an area of land", answer: "deforestation", id: "ex2-9" },
+                    " is destroying millions of acres of woodland every year."
+                ]
+            },
+            {
+                num: 10,
+                parts: [
+                    "",
+                    { bold: "Polluted precipitation which kills trees", answer: "acid rain", id: "ex2-10" },
+                    " falls a long distance away from the source of the pollution."
+                ]
+            },
+            {
+                num: 11,
+                parts: [
+                    "Human beings have had a devastating effect on the ",
+                    { bold: "living things, both large and small", answer: "ecosystem", id: "ex2-11" },
+                    ", in many parts of the world."
+                ]
+            },
+            {
+                num: 12,
+                parts: [
+                    "The ",
+                    { bold: "gases and other substances", answer: "emissions", id: "ex2-12a" },
+                    " which come from factories using ",
+                    { bold: "oil, coal and other fuels which are the remains of plants and animals", answer: "fossil fuels", id: "ex2-12b" },
+                    " can cause serious damage to the environment."
+                ]
+            },
+            {
+                num: 13,
+                parts: [
+                    "Don't drink that water! It's been ",
+                    { bold: "made dirty by something being added to it", answer: "contaminated", id: "ex2-13" },
+                    "."
+                ]
+            },
+            {
+                num: 14,
+                parts: [
+                    "Friends of the Earth, Greenpeace and other ",
+                    { bold: "people concerned with protecting the environment", answer: "environmentalists", id: "ex2-14" },
+                    " are holding a forum in London next month."
+                ]
+            },
+            {
+                num: 15,
+                parts: [
+                    "The ",
+                    { bold: "heating up of the earth's atmosphere by pollution", answer: "global warming", id: "ex2-15" },
+                    " is threatening life as we know it."
+                ]
+            }
+        ];
+
+        // Exercise 3 Gaps (1-19)
+        const ex3Gaps = {
+            1: { answers: ["fossil fuels"], display: "fossil fuels", width: "w-32" },
+            2: { answers: ["acid rain"], display: "acid rain", width: "w-28" },
+            3: { answers: ["greenhouse"], display: "greenhouse", width: "w-32" },
+            4: { answers: ["global warming"], display: "global warming", width: "w-36" },
+            5: { answers: ["rain forest", "rainforest", "rainforests", "rain forests"], display: "rain forest / rainforest", width: "w-32" },
+            6: { answers: ["contaminated", "polluted"], display: "contaminated / polluted", width: "w-32" },
+            7: { answers: ["emissions", "gases"], display: "emissions", width: "w-28" },
+            8: { answers: ["poaching"], display: "Poaching", width: "w-28" },
+            9: { answers: ["endangered species"], display: "endangered species", width: "w-44" },
+            10: { answers: ["ecosystem", "ecosystems"], display: "ecosystem", width: "w-32" },
+            11: { answers: ["recycle"], display: "recycle", width: "w-28" },
+            12: { answers: ["biodegradable"], display: "biodegradable", width: "w-36" },
+            13: { answers: ["genetically modified"], display: "genetically modified", width: "w-44" },
+            14: { answers: ["organic"], display: "organic", width: "w-28" },
+            15: { answers: ["pollution", "emissions"], display: "pollution", width: "w-28" },
+            16: { answers: ["environmentalists"], display: "environmentalists", width: "w-40" },
+            17: { answers: ["conservation", "conservation programmes", "conservation programs"], display: "conservation", width: "w-36" },
+            18: { answers: ["battery farming", "poaching"], display: "battery farming", width: "w-36" },
+            19: { answers: ["green belt"], display: "green belt", width: "w-28" }
+        };
+
+        // ==========================================
+        // INITIALIZATION & RENDERING
+        // ==========================================
+
+        function initApp() {
+            renderExercise1();
+            renderExercise2();
+            renderExercise3();
+            updateScoreSummary();
+        }
+
+        function renderExercise1() {
+            // Render reference cards A-L
+            const refContainer = document.getElementById('ex1-options-reference');
+            refContainer.innerHTML = ex1Right.map(item => `
+                <div class="flex items-start gap-2 bg-white p-2 rounded-lg border border-eco-100 shadow-2xs">
+                    <span class="font-bold text-eco-700 bg-eco-100 px-1.5 py-0.5 rounded text-xs shrink-0">${item.letter}</span>
+                    <span class="text-xs sm:text-sm leading-snug">${item.html}</span>
+                </div>
+            `).join('');
+
+            // Render 1-12 matching rows
+            const container = document.getElementById('ex1-container');
+            const optionsHtml = `<option value="">-- Select (A–L) --</option>` +
+                ex1Right.map(opt => `<option value="${opt.letter}">${opt.plain}</option>`).join('');
+
+            container.innerHTML = ex1Left.map(item => `
+                <div id="ex1-row-${item.id}" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3.5 rounded-xl border border-gray-200 bg-gray-50/50 transition-colors">
+                    <div class="flex items-start gap-2.5 lg:w-1/2">
+                        <span class="font-bold text-eco-700 text-sm mt-0.5 shrink-0">${item.id}.</span>
+                        <span class="text-sm sm:text-base text-gray-800 font-medium">${item.text}</span>
+                    </div>
+                    <div class="flex items-center gap-2 lg:w-1/2">
+                        <select id="ex1-select-${item.id}" onchange="clearFieldState('ex1-select-${item.id}', 'ex1-row-${item.id}')" class="w-full text-sm bg-white border border-gray-300 rounded-xl px-3 py-2 text-gray-800 focus:outline-none focus:border-eco-500 focus:ring-2 focus:ring-eco-200 cursor-pointer">
+                            ${optionsHtml}
+                        </select>
+                        <span id="ex1-icon-${item.id}" class="w-6 shrink-0 flex justify-center"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderExercise2() {
+            // Render word bank pills
+            const wbContainer = document.getElementById('ex2-wordbank');
+            wbContainer.innerHTML = ex2WordBank.map(word => `
+                <span class="px-2.5 py-1 bg-white border border-eco-200 text-eco-900 rounded-lg text-xs sm:text-sm font-medium shadow-2xs">
+                    ${word}
+                </span>
+            `).join('');
+
+            // Build dropdown options
+            const optionsHtml = `<option value="">Select replacement...</option>` +
+                ex2WordBank.map(w => `<option value="${w}">${w}</option>`).join('');
+
+            // Render 15 sentences
+            const container = document.getElementById('ex2-container');
+            container.innerHTML = ex2Questions.map(q => {
+                let sentenceHtml = `<span class="font-bold text-eco-700 mr-1.5">${q.num}.</span>`;
+                q.parts.forEach(part => {
+                    if (typeof part === 'string') {
+                        sentenceHtml += `<span>${part}</span>`;
+                    } else {
+                        sentenceHtml += `
+                            <span class="inline-flex flex-wrap items-center gap-1.5 my-0.5">
+                                <span class="bg-amber-50 border-b-2 border-amber-300 px-1.5 py-0.5 rounded font-semibold text-gray-900">${part.bold}</span>
+                                <span class="inline-flex items-center gap-1">
+                                    <span class="text-eco-600 font-bold">→</span>
+                                    <select id="${part.id}" onchange="clearSelectOnly('${part.id}')" class="text-sm bg-white border border-gray-300 rounded-lg px-2.5 py-1 font-medium text-eco-900 focus:outline-none focus:border-eco-500 focus:ring-2 focus:ring-eco-200 cursor-pointer">
+                                        ${optionsHtml}
+                                    </select>
+                                    ${part.suffix ? `<span class="text-xs text-gray-500 font-medium">${part.suffix}</span>` : ''}
+                                    <span id="icon-${part.id}" class="inline-flex items-center"></span>
+                                </span>
+                            </span>
+                        `;
+                    }
+                });
+
+                return `
+                    <div class="p-3.5 rounded-xl border border-gray-200 bg-gray-50/40 text-sm sm:text-base leading-relaxed text-gray-800">
+                        ${sentenceHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function createGapInput(num) {
+            const cfg = ex3Gaps[num];
+            return `
+                <span class="inline-flex items-center align-baseline mx-1 my-0.5 relative group">
+                    <span class="text-xs font-bold text-eco-700 bg-eco-100 px-1.5 py-0.5 rounded-l-md border border-r-0 border-eco-300 select-none">${num}</span>
+                    <input type="text" id="ex3-gap-${num}" oninput="clearGapState(${num})" autocomplete="off" spellcheck="false" placeholder="..."
+                        class="inline-gap ${cfg.width} text-sm font-medium px-2 py-0.5 bg-white border border-eco-300 rounded-r-md text-gray-900 placeholder-gray-400">
+                    <span id="ex3-hint-${num}" class="hidden ml-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded"></span>
+                </span>
+            `;
+        }
+
+        function renderExercise3() {
+            const essayContainer = document.getElementById('ex3-essay');
+            essayContainer.innerHTML = `
+                <p>
+                    There is no doubt that the environment is in trouble. Factories burn ${createGapInput(1)} which produce ${createGapInput(2)}, and this kills trees. At the same time, ${createGapInput(3)} gases rise into the air and contribute to ${createGapInput(4)} which threatens to melt the polar ice cap. Meanwhile farmers clear huge areas of ${createGapInput(5)} in places such as the Amazon to produce feeding land for cattle or wood for building. Rivers and oceans are so heavily ${createGapInput(6)} by industrial waste that it is no longer safe to go swimming. Cars pump out poisonous ${createGapInput(7)} which we all have to breathe in. ${createGapInput(8)} and overfishing are killing off millions of animals, including whales, elephants and other ${createGapInput(9)}. In fact, all around us, all living things large and small which comprise our finely balanced ${createGapInput(10)} are being systematically destroyed by human greed and thoughtlessness.
+                </p>
+                <p>
+                    There is a lot we can all do, however, to help prevent this. The easiest thing, of course, is to ${createGapInput(11)} waste material such as paper and glass so that we can use it again. We should also check that the things we buy from supermarkets are packaged in ${createGapInput(12)} packaging which decomposes easily. At the same time, we should make a conscious effort to avoid foods which are ${createGapInput(13)} (at least until someone proves that they are safe both for us and for the environment). If you are truly committed to protecting the environment, of course, you should only buy ${createGapInput(14)} fruit and vegetables, safe in the knowledge that they have been naturally cultivated. Finally, of course, we should buy a smaller car, as these cause less ${createGapInput(15)} than large saloons or SUVs. Even better, we should try to make more use of public transport.
+                </p>
+                <p>
+                    The serious ${createGapInput(16)}, however, do much more. They are aware of the global issues involved and will actively involve themselves in ${createGapInput(17)} by making sure our forests are kept safe for future generations. They will oppose activities which are harmful to animals, such as ${createGapInput(18)}. And they will campaign to keep the ${createGapInput(19)} around our towns and cities free from new building.
+                </p>
+                <p>
+                    We cannot all be as committed as them, but we can at least do our own little bit at grass roots level. We, as humans, have inherited the earth, but that doesn't mean we can do whatever we like with it.
+                </p>
+            `;
+        }
+
+        // ==========================================
+        // CHECKING & VALIDATION LOGIC
+        // ==========================================
+
+        const checkIconSvg = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>`;
+        const crossIconSvg = `<svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+
+        function clearFieldState(selectId, rowId) {
+            const sel = document.getElementById(selectId);
+            const row = document.getElementById(rowId);
+            const num = selectId.split('-')[2];
+            const icon = document.getElementById(`ex1-icon-${num}`);
+
+            sel.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+            row.classList.remove('border-emerald-300', 'bg-emerald-50/40', 'border-rose-300', 'bg-rose-50/40');
+            if (icon) icon.innerHTML = '';
+        }
+
+        function clearSelectOnly(id) {
+            const sel = document.getElementById(id);
+            const icon = document.getElementById(`icon-${id}`);
+            sel.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+            if (icon) icon.innerHTML = '';
+        }
+
+        function clearGapState(num) {
+            const input = document.getElementById(`ex3-gap-${num}`);
+            const hint = document.getElementById(`ex3-hint-${num}`);
+            input.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+            if (hint) {
+                hint.classList.add('hidden');
+                hint.textContent = '';
+            }
+        }
+
+        function checkEx1(silent = false) {
+            let score = 0;
+            ex1Left.forEach(item => {
+                const sel = document.getElementById(`ex1-select-${item.id}`);
+                const row = document.getElementById(`ex1-row-${item.id}`);
+                const icon = document.getElementById(`ex1-icon-${item.id}`);
+                const val = sel.value;
+
+                sel.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                row.classList.remove('border-emerald-300', 'bg-emerald-50/40', 'border-rose-300', 'bg-rose-50/40');
+
+                if (val === item.answer) {
+                    score++;
+                    sel.classList.add('border-emerald-500', 'bg-emerald-50');
+                    row.classList.add('border-emerald-300', 'bg-emerald-50/40');
+                    icon.innerHTML = checkIconSvg;
+                } else if (val !== "") {
+                    sel.classList.add('border-rose-500', 'bg-rose-50');
+                    row.classList.add('border-rose-300', 'bg-rose-50/40');
+                    icon.innerHTML = crossIconSvg;
+                } else {
+                    icon.innerHTML = '';
+                }
+            });
+
+            updateBadge('badge-ex1', score, 12);
+            if (!silent) {
+                updateScoreSummary();
+                showNotification(`Exercise 1 checked: You scored ${score} out of 12!`, score === 12 ? 'success' : 'info');
+            }
+            return score;
+        }
+
+        function checkEx2(silent = false) {
+            let score = 0;
+            ex2Questions.forEach(q => {
+                q.parts.forEach(part => {
+                    if (typeof part === 'object') {
+                        const sel = document.getElementById(part.id);
+                        const icon = document.getElementById(`icon-${part.id}`);
+                        const val = sel.value;
+
+                        sel.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+
+                        if (val === part.answer) {
+                            score++;
+                            sel.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                            icon.innerHTML = checkIconSvg;
+                        } else if (val !== "") {
+                            sel.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                            icon.innerHTML = crossIconSvg;
+                        } else {
+                            icon.innerHTML = '';
+                        }
+                    }
+                });
+            });
+
+            updateBadge('badge-ex2', score, 16);
+            if (!silent) {
+                updateScoreSummary();
+                showNotification(`Exercise 2 checked: You scored ${score} out of 16!`, score === 16 ? 'success' : 'info');
+            }
+            return score;
+        }
+
+        function normalizeText(str) {
+            return str.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function checkEx3(silent = false) {
+            let score = 0;
+            for (let num = 1; num <= 19; num++) {
+                const input = document.getElementById(`ex3-gap-${num}`);
+                const hint = document.getElementById(`ex3-hint-${num}`);
+                const userVal = normalizeText(input.value);
+                const validAnswers = ex3Gaps[num].answers;
+
+                input.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+                hint.classList.add('hidden');
+
+                if (validAnswers.includes(userVal)) {
+                    score++;
+                    input.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else if (userVal !== "") {
+                    input.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                }
+            }
+
+            updateBadge('badge-ex3', score, 19);
+            if (!silent) {
+                updateScoreSummary();
+                showNotification(`Exercise 3 checked: You scored ${score} out of 19!`, score === 19 ? 'success' : 'info');
+            }
+            return score;
+        }
+
+        function checkAllAnswers() {
+            const s1 = checkEx1(true);
+            const s2 = checkEx2(true);
+            const s3 = checkEx3(true);
+            const total = s1 + s2 + s3;
+            updateScoreSummary(total);
+            showNotification(
+                total === 47
+                    ? `Outstanding! Perfect score: 47 / 47!`
+                    : `All exercises checked! Your total score is ${total} out of 47.`,
+                total === 47 ? 'success' : 'info'
+            );
+        }
+
+        function showAllAnswers() {
+            // Fill Exercise 1
+            ex1Left.forEach(item => {
+                const sel = document.getElementById(`ex1-select-${item.id}`);
+                sel.value = item.answer;
+            });
+            checkEx1(true);
+
+            // Fill Exercise 2
+            ex2Questions.forEach(q => {
+                q.parts.forEach(part => {
+                    if (typeof part === 'object') {
+                        const sel = document.getElementById(part.id);
+                        sel.value = part.answer;
+                    }
+                });
+            });
+            checkEx2(true);
+
+            // Fill Exercise 3
+            for (let num = 1; num <= 19; num++) {
+                const input = document.getElementById(`ex3-gap-${num}`);
+                const cfg = ex3Gaps[num];
+                input.value = cfg.display.split(' / ')[0];
+            }
+            checkEx3(true);
+
+            updateScoreSummary(47);
+            showNotification("All correct answers have been revealed.", "warning");
+        }
+
+        function resetWorksheet() {
+            // Reset Ex 1
+            ex1Left.forEach(item => {
+                const sel = document.getElementById(`ex1-select-${item.id}`);
+                sel.value = "";
+                clearFieldState(`ex1-select-${item.id}`, `ex1-row-${item.id}`);
+            });
+            updateBadge('badge-ex1', 0, 12);
+
+            // Reset Ex 2
+            ex2Questions.forEach(q => {
+                q.parts.forEach(part => {
+                    if (typeof part === 'object') {
+                        const sel = document.getElementById(part.id);
+                        sel.value = "";
+                        clearSelectOnly(part.id);
+                    }
+                });
+            });
+            updateBadge('badge-ex2', 0, 16);
+
+            // Reset Ex 3
+            for (let num = 1; num <= 19; num++) {
+                const input = document.getElementById(`ex3-gap-${num}`);
+                input.value = "";
+                clearGapState(num);
+            }
+            updateBadge('badge-ex3', 0, 19);
+
+            updateScoreSummary(0);
+            hideNotification();
+        }
+
+        // ==========================================
+        // UI HELPERS (SCORE, TABS, NOTIFICATIONS)
+        // ==========================================
+
+        function updateBadge(id, score, max) {
+            const el = document.getElementById(id);
+            el.textContent = `${score}/${max}`;
+            if (score === max && max > 0) {
+                el.className = "text-xs px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold";
+            } else if (score > 0) {
+                el.className = "text-xs px-1.5 py-0.5 rounded-full bg-eco-100 text-eco-800 font-semibold";
+            } else {
+                el.className = "text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600";
+            }
+        }
+
+        function updateScoreSummary(forcedTotal = null) {
+            if (forcedTotal !== null) {
+                document.getElementById('total-score').textContent = `${forcedTotal} / 47`;
+                return;
+            }
+            const b1 = parseInt(document.getElementById('badge-ex1').textContent.split('/')[0]) || 0;
+            const b2 = parseInt(document.getElementById('badge-ex2').textContent.split('/')[0]) || 0;
+            const b3 = parseInt(document.getElementById('badge-ex3').textContent.split('/')[0]) || 0;
+            document.getElementById('total-score').textContent = `${b1 + b2 + b3} / 47`;
+        }
+
+        function switchTab(tab) {
+            const tabs = ['all', 'ex1', 'ex2', 'ex3'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-gray-500', 'hover:text-gray-800');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-gray-500', 'hover:text-gray-800');
+                }
+            });
+
+            const sec1 = document.getElementById('section-ex1');
+            const sec2 = document.getElementById('section-ex2');
+            const sec3 = document.getElementById('section-ex3');
+
+            if (tab === 'all') {
+                sec1.classList.remove('hidden');
+                sec2.classList.remove('hidden');
+                sec3.classList.remove('hidden');
+            } else {
+                sec1.classList.toggle('hidden', tab !== 'ex1');
+                sec2.classList.toggle('hidden', tab !== 'ex2');
+                sec3.classList.toggle('hidden', tab !== 'ex3');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const banner = document.getElementById('notification-banner');
+            const content = document.getElementById('notification-content');
+            const text = document.getElementById('notification-text');
+            const icon = document.getElementById('notification-icon');
+
+            banner.classList.remove('hidden');
+            text.textContent = message;
+
+            content.className = "p-4 rounded-xl border flex items-center justify-between shadow-sm ";
+            if (type === 'success') {
+                content.className += "bg-emerald-50 border-emerald-200 text-emerald-900";
+                icon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else if (type === 'warning') {
+                content.className += "bg-amber-50 border-amber-200 text-amber-900";
+                icon.innerHTML = `<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                content.className += "bg-eco-50 border-eco-200 text-eco-900";
+                icon.innerHTML = `<svg class="w-5 h-5 text-eco-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            }
+        }
+
+        function hideNotification() {
+            document.getElementById('notification-banner').classList.add('hidden');
+        }
+
+        // Start app
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
